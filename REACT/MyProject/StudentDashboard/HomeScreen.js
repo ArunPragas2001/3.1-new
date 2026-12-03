@@ -6,6 +6,7 @@ export default function HomeScreen({navigation})
 {
         const[courses,setCourses]=useState([]);
         const[search,setSearch]=useState('');
+        const[semester,setSemester]=useState('All');
 
 
         const fetchCourses=async()=> {
@@ -22,10 +23,19 @@ export default function HomeScreen({navigation})
         },[]);
 
         const filteredCourses=courses.filter((item)=>{
-            item.name.toLowerCase().includes(search.toLowerCase()) ||
-            item.code.toLowerCase().includes(search.toLowerCase())
+
+                const matchesSearch=  
+                    item.name.toLowerCase().includes(search.toLowerCase()) ||
+                    item.code.toLowerCase().includes(search.toLowerCase())
+
+                const matchesSemester=
+                    semester === 'All' || item.semester ===semester;
+
+                    return matchesSearch && matchesSemester
 
         });
+
+
         
 
 
@@ -42,6 +52,27 @@ export default function HomeScreen({navigation})
         value={search}
         onChangeText={setSearch}
         />
+
+        <View style={styles.filterContainer}>
+            <Button
+            title="All"
+            onPress={()=>setSemester('All')}
+            />
+
+            <Button
+            title="semester 1"
+            onPress={()=>setSemester(1)}
+            />
+
+            <Button
+            title="semester 2"
+            onPress={()=>setSemester(2)}
+            />
+
+
+
+
+        </View>
 
         
         <FlatList
@@ -125,6 +156,12 @@ const styles=StyleSheet.create({
         padding:10,
         marginBottom:15,
         fontSize:16
+    },
+
+    filterContainer:{
+        flexDirection:'row',
+        justifyContent:'space-between',
+        marginBottom:15
     }
 
 
