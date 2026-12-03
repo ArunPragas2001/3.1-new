@@ -9,6 +9,8 @@ export default function HomeScreen({navigation})
         const[semester,setSemester]=useState('All');
 
 
+
+
         const fetchCourses=async()=> {
 
             const response= await fetch('http://localhost:3000/courses');
@@ -39,6 +41,26 @@ export default function HomeScreen({navigation})
             (total,item)=>total + item.credits,0
         );
         
+
+        const getColor=(credits)=>{
+
+            if(credits === 4)
+            {
+                return 'orange';
+            }
+            else if(credits === 3)
+            {
+                return 'lightgreen';
+            }
+            else if(credits === 2)
+            {
+                return 'lightblue';
+            }
+            else 
+            {
+                return 'lightgray';
+            }
+        };
 
         
 
@@ -85,7 +107,10 @@ export default function HomeScreen({navigation})
         renderItem={({item})=>(
 
             <TouchableOpacity
-             style={styles.card}
+             style={[styles.card,
+                   {backgroundColor:getColor(item.credits)}
+                ]}
+
              onPress={()=>navigation.navigate('CourseDetails',{course: item})}
             
             >
@@ -117,11 +142,7 @@ export default function HomeScreen({navigation})
         </View>
 
 
-        <Button
-        title="View Course Details"
-        onPress={()=>navigation.navigate('CourseDetails')}
-        />
-
+       
         </View>
     );
 }
@@ -161,7 +182,7 @@ const styles=StyleSheet.create({
     },
 
     card:{
-        backgroundColor:'#E3F2FD',
+        backgroundColor:'#90CAF9',
         padding:15,
         marginBottom:10,
         borderRadius:10,
@@ -189,6 +210,13 @@ const styles=StyleSheet.create({
         justifyContent:'space-between',
         marginBottom:15
 
+    },
+    semesterOne:{
+        backgroundColor:'lightgreen'
+
+    },
+    semesterTwo:{
+        backgroundColor:'lightblue'
     }
 
 
