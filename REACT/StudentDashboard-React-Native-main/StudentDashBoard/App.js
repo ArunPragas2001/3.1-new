@@ -3,8 +3,8 @@ import React from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import HomeScreen from "./screens/HomeScreen";
-import CourseDetailsScreen from "./screens/CourseDetailsScreen";
+import HomeScreen from "./HomeScreen";
+import CourseDetailsScreen from "./CourseDetailsScreen";
 
 const Stack = createNativeStackNavigator();
 
