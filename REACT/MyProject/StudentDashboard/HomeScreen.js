@@ -1,5 +1,5 @@
 import React,{useState,useEffect} from "react";
-import { View, Text, StyleSheet, Button, FlatList,TextInput} from "react-native";
+import { View, Text, StyleSheet, Button, FlatList,TextInput,TouchableOpacity} from "react-native";
 import CourseDetailsScreen from "./CourseDetailsScreen";
 
 export default function HomeScreen({navigation})
@@ -35,6 +35,10 @@ export default function HomeScreen({navigation})
 
         });
 
+        const TotalCredits=filteredCourses.reduce(
+            (total,item)=>total + item.credits,0
+        );
+        
 
         
 
@@ -79,22 +83,38 @@ export default function HomeScreen({navigation})
         data={filteredCourses}
         keyExtractor={(item)=>item.id}
         renderItem={({item})=>(
-            <View style={styles.card}>
+
+            <TouchableOpacity
+             style={styles.card}
+             onPress={()=>navigation.navigate('CourseDetails',{course: item})}
+            
+            >
                 <Text style={styles.code}>{item.code}</Text>
                 <Text style={styles.name}>{item.name}</Text>
                 <Text>Credits:{item.credits}</Text>
                 <Text>Semester:{item.semester}</Text>
-            </View>
 
+         </TouchableOpacity>
         )}
-        
-        
         />
         
-       
 
-        <Text>Total Courses:{filteredCourses.length}</Text>
-     
+        
+
+        <View style={styles.counterContainer}>
+             <Text style={styles.counter}>
+                Total Courses:{courses.length}
+            </Text>
+
+             <Text style={styles.counter}>
+                Showing:{filteredCourses.length}
+            </Text>
+
+            <Text style={styles.counter}>
+                Credits:{TotalCredits}
+            </Text>
+
+        </View>
 
 
         <Button
@@ -162,6 +182,13 @@ const styles=StyleSheet.create({
         flexDirection:'row',
         justifyContent:'space-between',
         marginBottom:15
+    },
+
+    counterContainer:{
+        flexDirection:"row",
+        justifyContent:'space-between',
+        marginBottom:15
+
     }
 
 
