@@ -1,10 +1,12 @@
 import React,{useState,useEffect} from "react";
-import { View, Text, StyleSheet, Button, FlatList } from "react-native";
+import { View, Text, StyleSheet, Button, FlatList,TextInput} from "react-native";
 import CourseDetailsScreen from "./CourseDetailsScreen";
 
 export default function HomeScreen({navigation})
 {
         const[courses,setCourses]=useState([]);
+        const[search,setSearch]=useState('');
+
 
         const fetchCourses=async()=> {
 
@@ -13,11 +15,17 @@ export default function HomeScreen({navigation})
 
             setCourses(data);
   
-        }
+        };
 
         useEffect(()=>{
             fetchCourses();
         },[]);
+
+        const filteredCourses=courses.filter((item)=>{
+            item.name.toLowerCase().includes(search.toLowerCase()) ||
+            item.code.toLowerCase().includes(search.toLowerCase())
+
+        });
         
 
 
@@ -26,8 +34,18 @@ export default function HomeScreen({navigation})
 
         <Text style={styles.title}>  University Course Dashboard</Text>
 
+
+
+        <TextInput
+        style={styles.searchBar}
+        placeholder="Search Courses.."
+        value={search}
+        onChangeText={setSearch}
+        />
+
+        
         <FlatList
-        data={courses}
+        data={filteredCourses}
         keyExtractor={(item)=>item.id}
         renderItem={({item})=>(
             <View style={styles.card}>
@@ -44,7 +62,7 @@ export default function HomeScreen({navigation})
         
        
 
-        <Text>Total Courses:{courses.length}</Text>
+        <Text>Total Courses:{filteredCourses.length}</Text>
      
 
 
@@ -52,8 +70,6 @@ export default function HomeScreen({navigation})
         title="View Course Details"
         onPress={()=>navigation.navigate('CourseDetails')}
         />
-
-
 
         </View>
     );
@@ -100,6 +116,15 @@ const styles=StyleSheet.create({
         borderRadius:10,
         borderWidth:1,
         borderColor:'#90CAF9'
+    },
+
+    searchBar:{
+        borderWidth:1,
+        borderColor:'gray',
+        borderRadius:8,
+        padding:10,
+        marginBottom:15,
+        fontSize:16
     }
 
 
