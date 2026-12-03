@@ -1,11 +1,14 @@
 import React,{useState,useEffect} from "react";
-import { View, Text, StyleSheet, Button, FlatList,TextInput} from "react-native";
+import { View, Text, StyleSheet, Button, FlatList,TextInput,TouchableOpacity} from "react-native";
 import CourseDetailsScreen from "./CourseDetailsScreen";
 
 export default function HomeScreen({navigation})
 {
         const[courses,setCourses]=useState([]);
         const[search,setSearch]=useState('');
+        const[semester,setSemester]=useState('All');
+
+
 
 
         const fetchCourses=async()=> {
@@ -22,10 +25,43 @@ export default function HomeScreen({navigation})
         },[]);
 
         const filteredCourses=courses.filter((item)=>{
-            item.name.toLowerCase().includes(search.toLowerCase()) ||
-            item.code.toLowerCase().includes(search.toLowerCase())
+
+                const matchesSearch=  
+                    item.name.toLowerCase().includes(search.toLowerCase()) ||
+                    item.code.toLowerCase().includes(search.toLowerCase())
+
+                const matchesSemester=
+                    semester === 'All' || item.semester ===semester;
+
+                    return matchesSearch && matchesSemester
 
         });
+
+        const TotalCredits=filteredCourses.reduce(
+            (total,item)=>total + item.credits,0
+        );
+        
+
+        const getColor=(credits)=>{
+
+            if(credits === 4)
+            {
+                return 'orange';
+            }
+            else if(credits === 3)
+            {
+                return 'lightgreen';
+            }
+            else if(credits === 2)
+            {
+                return 'lightblue';
+            }
+            else 
+            {
+                return 'lightgray';
+            }
+        };
+
         
 
 
@@ -43,34 +79,70 @@ export default function HomeScreen({navigation})
         onChangeText={setSearch}
         />
 
+        <View style={styles.filterContainer}>
+            <Button
+            title="All"
+            onPress={()=>setSemester('All')}
+            />
+
+            <Button
+            title="semester 1"
+            onPress={()=>setSemester(1)}
+            />
+
+            <Button
+            title="semester 2"
+            onPress={()=>setSemester(2)}
+            />
+
+
+
+
+        </View>
+
         
         <FlatList
         data={filteredCourses}
         keyExtractor={(item)=>item.id}
         renderItem={({item})=>(
-            <View style={styles.card}>
+
+            <TouchableOpacity
+             style={[styles.card,
+                   {backgroundColor:getColor(item.credits)}
+                ]}
+
+             onPress={()=>navigation.navigate('CourseDetails',{course: item})}
+            
+            >
                 <Text style={styles.code}>{item.code}</Text>
                 <Text style={styles.name}>{item.name}</Text>
                 <Text>Credits:{item.credits}</Text>
                 <Text>Semester:{item.semester}</Text>
-            </View>
 
+         </TouchableOpacity>
         )}
-        
-        
         />
         
+
+        
+
+        <View style={styles.counterContainer}>
+             <Text style={styles.counter}>
+                Total Courses:{courses.length}
+            </Text>
+
+             <Text style={styles.counter}>
+                Showing:{filteredCourses.length}
+            </Text>
+
+            <Text style={styles.counter}>
+                Credits:{TotalCredits}
+            </Text>
+
+        </View>
+
+
        
-
-        <Text>Total Courses:{filteredCourses.length}</Text>
-     
-
-
-        <Button
-        title="View Course Details"
-        onPress={()=>navigation.navigate('CourseDetails')}
-        />
-
         </View>
     );
 }
@@ -110,7 +182,7 @@ const styles=StyleSheet.create({
     },
 
     card:{
-        backgroundColor:'#E3F2FD',
+        backgroundColor:'#90CAF9',
         padding:15,
         marginBottom:10,
         borderRadius:10,
@@ -125,6 +197,26 @@ const styles=StyleSheet.create({
         padding:10,
         marginBottom:15,
         fontSize:16
+    },
+
+    filterContainer:{
+        flexDirection:'row',
+        justifyContent:'space-between',
+        marginBottom:15
+    },
+
+    counterContainer:{
+        flexDirection:"row",
+        justifyContent:'space-between',
+        marginBottom:15
+
+    },
+    semesterOne:{
+        backgroundColor:'lightgreen'
+
+    },
+    semesterTwo:{
+        backgroundColor:'lightblue'
     }
 
 
