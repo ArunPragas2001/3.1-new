@@ -1,0 +1,49 @@
+{
+  "courses": [
+    {
+      "id": "1",
+      "code": "IT3113",
+      "name": "Knowledge Based Systems",
+      "credits": 3,
+      "lecturer": "Lecturer A",
+      "semester": 1,
+      "department": "Physical Science"
+    },
+    {
+      "id": "2",
+      "code": "IT3143",
+      "name": "Digital Image Processing",
+      "credits": 3,
+      "lecturer": "Lecturer B",
+      "semester": 1,
+      "department": "Physical Science"
+    },
+    {
+      "id": "3",
+      "code": "IT2244",
+      "name": "Operating Systems",
+      "credits": 4,
+      "lecturer": "Lecturer C",
+      "semester": 2,
+      "department": "Physical Science"
+    },
+    {
+      "id": "4",
+      "code": "IT3152",
+      "name": "Software Quality Assurance",
+      "credits": 2,
+      "lecturer": "Lecturer D",
+      "semester": 1,
+      "department": "Physical Science"
+    },
+    {
+      "id": "5",
+      "code": "IT2252",
+      "name": "Social and Professional Issues",
+      "credits": 2,
+      "lecturer": "Lecturer E",
+      "semester": 2,
+      "department": "Physical Science"
+    }
+  ]
+}
