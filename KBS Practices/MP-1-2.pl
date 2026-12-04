@@ -20,3 +20,30 @@ services(201,air_conditioning).
 services(202,air_conditioning).
 
 
+%room(Number,deluxe,_).
+
+%reservation(charlie,Room,_).
+
+%services(Room_Number,air_conditioning).
+
+%reservation(Guest,_,Nights),Nights>3.
+
+comfortable_rooms(Room):-
+services(Room,wifi),
+services(Room,air_conditioning).
+
+total_bill(Guest,Amount):-
+room(Number,_,Charge),
+reservation(Guest,Number,Nights),
+Amount is Charge*Nights.
+
+payable_amount(Guest,Amount):-
+reservation(Guest,_,Nights),
+Nights >= 4,
+total_bill(Guest,Total),
+Amount is Total * 0.9.
+
+payable_amount(Guest,Amount):-
+reservation(Guest,_,Nights),
+Nights < 4,
+total_bill(Guest,Amount).

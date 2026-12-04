@@ -1,0 +1,31 @@
+{
+  "courses": [
+    {
+      "id": "1",
+      "code": "IT3133",
+      "name": "Mobile Communication and Computing",
+      "credits": 3,
+      "lecturer": "Lecturer A",
+      "semester": 1,
+      "department": "Physical Science"
+    },
+    {
+      "id": "2",
+      "code": "IT3143",
+      "name": "Digital Image Processing",
+      "credits": 3,
+      "lecturer": "Lecturer B",
+      "semester": 1,
+      "department": "Physical Science"
+    },
+    {
+      "id": "3",
+      "code": "IT2244",
+      "name": "Operating Systems",
+      "credits": 4,
+      "lecturer": "Lecturer C",
+      "semester": 2,
+      "department": "Physical Science"
+    }
+  ]
+}
