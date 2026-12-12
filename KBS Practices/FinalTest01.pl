@@ -21,7 +21,7 @@ safe(state(F,G,W,C)):-
 move(state(F,F,W,C),goat,state(F2,F2,W,C)):-opposite(F,F2).
 
 %wolf
-move(state(F,G,F,C),wolf,state(F,G,F2,C)):-opposite(F,F2).
+move(state(F,G,F,C),wolf,state(F2,G,F2,C)):-opposite(F,F2).
 
 %cabbages
 move(state(F,G,W,F),cabbage,state(F2,G,W,F2)):-opposite(F,F2).
