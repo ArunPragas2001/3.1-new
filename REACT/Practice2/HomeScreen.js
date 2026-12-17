@@ -51,6 +51,10 @@ export default function HomeScreen({navigation})
     const filterdCourses= courses.filter((item)=>{
         const query=search.trim().toLowerCase();
         const matchSearch=String(item.name ?? " ").toLowerCase().include(query) || String(item.code ?? " ").toLowerCase().include(query);
+        const matchSemester=
+        semester === 'All' || String(item.semester) === semester;
+
+        return matchSearch && matchSemester;
         
 
         
@@ -58,7 +62,163 @@ export default function HomeScreen({navigation})
 
 
     //summary Calculation 
+
+    const totalCourses=courses.length;
+    const showingCourses = filterdCourses.length;
+    const totalCredit= filterdCourses.reduce(
+        (total,item) => total + Number(item.credits || 0),0
+    );
+
+    function getColor(credits){
+        if(credits === 4){
+            return 'orange';
+        }
+        else if(credits === 3)
+        {
+            return 'lightgreen';
+        }
+        else if(credits === 2)
+        {
+            return 'lightblue';
+        }
+        else
+        {
+            return 'lightgray';
+        }
+    };
+
     //render oneCourse Card
+
+    const renderCourse=({item})=>(
+        <TouchableOpacity>
+
+            <View style={styles.courseHeader}>
+                <Text style={style.courseCode}>{item.code}</Text>
+                <Text style={style.arrow}>--</Text>
+            </View>
+
+
+            <Text style={styles.courseName}>{item.name}</Text>
+            <Text style={styles.department}>{item.department}</Text>
+
+
+
+            <View style={styles.courseFooter}>
+                <Text style={styles.courseInfo}>Credit:{item.credits}</Text>
+                <Text style={styles.courseInfo}>Semester:{item.semester}</Text>
+            </View>
+
+
+        </TouchableOpacity>
+    );
+
+    return
+    (
+        <View style={styles.continer}>
+            <view style={styles.header}>
+                <Text style={styles.university}>University Course Dashboard</Text>
+                <Text style={styles.title}>University Course Dashboard</Text>
+            </view>
+
+
+            <View style={styles.content}>
+                //load button 
+                <TouchableOpacity
+                style={styles.loadButton}
+                onPress={loadCourses}
+                disabled={loading}>
+                    <Text style={styles.buttonText}>
+                        {loading ? "loading" : "Load Courses"}
+                    </Text>
+                </TouchableOpacity>
+
+                /////////loading spinner ///////
+
+                {loading && (
+                    <ActivityIndicatior
+                      size="large"
+                      color="#2563eb"
+                      style={styles.loader}
+                    
+                    />
+                )}
+
+
+                /////////Error ///////
+
+                {error !== " " &&(
+                    <Text style={styles.errorText}>
+                        {error}    
+                    </Text>
+                )}
+
+                /////////Search  Box ///////
+
+                <TextInput
+                style={styles.searchInput}
+                placeholder="search here"
+                value="search"
+                onChange={setSearch}
+                />
+
+                //semester fiter button
+                <View style={styles.filterConatiner}>
+                    {["All","1","2"].map((value)=>(
+                        <TouchableOpacity
+                        key={value}
+                        style={
+                            [
+                                styles.filterButton,
+                                semester === value && styles.activeFilter
+                            ]
+                        }
+                        onPress={()=>setSemester(value)}>
+
+                            <Text style={[styles.filterText,
+                                semester === value && styles.activeFilterText
+                            ]}>
+
+                                {value == "All" ? "All" : "semester" + value}
+                            </Text>
+
+                        </TouchableOpacity>
+                    ))}
+                </View>
+
+                //course list 
+                <FlatList
+                data={filterdCourses}
+                renderItem={renderCourse}
+                keyExtractor={(item)=>String(item.id)}
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={styles.listContent} 
+                />
+
+                <View style={styles.summaryContainer}>
+                    <View style={styles.summerBox}>
+                        <Text style={styles.summaryLabel}>TotalCourses</Text>
+                        <Text style={styles.summaryValue}>{totalCourses}</Text>
+
+                        <Text style={styles.summaryLabel}>showingCourses</Text>
+                        <Text style={styles.summaryValue}>{showingCourses}</Text>
+
+
+                        <Text style={styles.summaryLabel}>totalCredit</Text>
+                        <Text style={styles.summaryValue}>{totalCredit}</Text>
+
+
+
+
+
+                    </View>
+                </View>
+
+                //summerybox
+
+            </View>
+        </View>
+
+    )
 
     
 
