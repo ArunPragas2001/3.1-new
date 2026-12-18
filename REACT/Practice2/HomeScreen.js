@@ -202,7 +202,7 @@ export default function HomeScreen({navigation})
                         <Text style={styles.summaryLabel}>showingCourses</Text>
                         <Text style={styles.summaryValue}>{showingCourses}</Text>
 
-
+33
                         <Text style={styles.summaryLabel}>totalCredit</Text>
                         <Text style={styles.summaryValue}>{totalCredit}</Text>
 

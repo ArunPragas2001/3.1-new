@@ -15,11 +15,36 @@ export default function CouseDetailScreen({route,navigation})
             </view>
 
             <View>
+                <Text style={styles.courseCode}>{course.code}</Text>
+                <Text style={styles.courseCode}>{course.code}</Text>
+
+                <View style={styles.divider}/>
+
+                <Text style={styles.label}>Course Code</Text>
+                <Text style={styles.value}>{course.code}</Text>
+
+                <Text style={styles.label}>Course Name</Text>
+                <Text style={styles.value}>{course.name}</Text>
+
+                <Text style={styles.label}>Course Credits</Text>
+                <Text style={styles.value}>{course.credits}</Text>
+
+                <Text style={styles.label}>Lecture Name</Text>
+                <Text style={styles.value}>{course.lecturer}</Text>
+
+                <Text style={styles.label}>Semester</Text>
+                <Text style={styles.value}>{course.semester}</Text>
+
+                
+                <Text style={styles.label}>Department</Text>
+                <Text style={styles.value}>{course.department}</Text>
 
             </View>
 
-            <TouchableOpacity>
-
+            <TouchableOpacity
+            style={styles.backButton}
+            onPress={()=>navigation.goBack()}>
+                <Text style={styles.buttonText}>Back to course</Text>
 
             </TouchableOpacity>
 
